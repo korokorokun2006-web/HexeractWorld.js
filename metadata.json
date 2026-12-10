@@ -1,6 +1,0 @@
-{
-  "name": "HEXERACT OMNIVERSE: GENESIS",
-  "description": "Multidimensional (2D-6D) Sci-Fi Open-World Action RPG, Roguelike, and Creative Suite powered by HexeractWorld WebGL2 engine.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
