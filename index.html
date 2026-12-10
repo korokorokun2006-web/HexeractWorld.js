@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEXERACT OMNIVERSE: GENESIS OF THE SIXTH SINGULARITY</title>
+  <meta name="description" content="多次元(2D-6D)オープンワールドRPG＆ローグライク・クリエイティブスイート『HEXERACT OMNIVERSE: GENESIS』" />
+  <meta property="og:title" content="HEXERACT OMNIVERSE: GENESIS OF THE SIXTH SINGULARITY" />
+  <meta property="og:description" content="WebGL2 HDRブルーム＆5,000+ネイティブAPIを搭載した多次元SFアクションRPG＆クリエイティブスイート" />
+  <meta property="og:type" content="website" />
+  <style>:root{--bg-void:#050811;--bg-panel:#080d19cc;--bg-panel-solid:#090f1df5;--border-hair:#94c5ff29;--border-strong:#38bdf86b;--text-main:#edf4ff;--text-muted:#93a7c7;--accent:#06b6d4;--accent-rgb:6, 182, 212;--accent-2:#a855f7;--danger:#f43f5e;--warn:#f59e0b;--ok:#10b981;--font-display:"Bahnschrift", "DIN Alternate", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, sans-serif;--font-body:"Hiragino Kaku Gothic ProN", "Yu Gothic UI", system-ui, -apple-system, sans-serif;--font-mono:ui-monospace, "SFMono-Regular", "Cascadia Mono", "Consolas", monospace}*{box-sizing:border-box;margin:0;padding:0}html,body{background:var(--bg-void);width:100%;height:100%;color:var(--text-main);font-family:var(--font-body);-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased;overflow:hidden}.tabular{font-family:var(--font-mono);font-variant-numeric:tabular-nums}#hx-canvas{z-index:0;width:100%;height:100%;transition:filter .35s;display:block;position:fixed;inset:0}#hx-canvas.preset-eyecare{filter:saturate(.75)brightness(.92)sepia(.12)}#hx-canvas.preset-retro{filter:contrast(1.22)saturate(1.35)hue-rotate(-10deg)}#hx-canvas.preset-noir{filter:grayscale()contrast(1.28)brightness(.95)}#fx-overlay{pointer-events:none;z-index:5;opacity:0;transition:opacity .2s;position:fixed;inset:0}#fx-overlay.overdrive{opacity:1;background:radial-gradient(circle at center, transparent 35%, rgba(var(--accent-rgb), .25) 100%);box-shadow:inset 0 0 90px rgba(var(--accent-rgb), .45)}#fx-overlay.damage{opacity:1;box-shadow:inset 0 0 110px #f43f5e8c}#fx-overlay.chrono{opacity:1;background:radial-gradient(circle,#0000 45%,#38bdf829 100%)}#crosshair{pointer-events:none;z-index:6;opacity:0;width:28px;height:28px;transition:opacity .25s;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%)}#crosshair.active{opacity:.85}#crosshair:before,#crosshair:after{content:"";background:var(--accent);box-shadow:0 0 8px rgba(var(--accent-rgb), .8);position:absolute}#crosshair:before{opacity:.45;width:2px;height:28px;top:0;left:13px}#crosshair:after{opacity:.45;width:28px;height:2px;top:13px;left:0}#crosshair-ring{border:1.5px solid var(--accent);border-radius:50%;position:absolute;inset:5px}#floating-layer{pointer-events:none;z-index:8;position:fixed;inset:0;overflow:hidden}.float-pop{font-family:var(--font-mono);text-shadow:0 2px 8px #000000e6;white-space:nowrap;will-change:transform, opacity;font-size:13px;font-weight:700;animation:.95s cubic-bezier(.16,1,.3,1) forwards floatUp;position:absolute;transform:translate(-50%,-50%)}@keyframes floatUp{0%{opacity:1;transform:translate(-50%,-50%)scale(.85)}25%{opacity:1;transform:translate(-50%,-85%)scale(1.08)}to{opacity:0;transform:translate(-50%,-170%)scale(.95)}}#hack-terminal{border:1px solid var(--accent);z-index:9;pointer-events:none;width:min(640px,90vw);box-shadow:0 0 40px rgba(var(--accent-rgb), .35);background:#040914db;border-radius:8px;padding:14px 18px;display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%)}#hack-terminal.active{display:block}#hack-terminal-title{font-family:var(--font-display);letter-spacing:.14em;color:var(--accent);margin-bottom:8px;font-size:14px}#hack-terminal-log{font-family:var(--font-mono);color:#a7f3d0;max-height:160px;font-size:11px;line-height:1.5;overflow:hidden}#hud{pointer-events:none;z-index:10;display:none;position:fixed;inset:0}#hud.visible{display:block}#hud.photo-hidden>:not(#photo-panel){opacity:0!important;pointer-events:none!important}.hud-panel{pointer-events:auto;background:var(--bg-panel);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--border-hair);border-radius:10px;box-shadow:0 12px 32px #00000073}#hud-top{pointer-events:none;flex-direction:column;align-items:center;gap:8px;width:min(920px,100vw - 24px);display:flex;position:fixed;top:12px;left:50%;transform:translate(-50%)}#top-controls{pointer-events:auto;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:6px 10px;display:flex}.dim-tabs{background:#00000059;border:1px solid #ffffff14;border-radius:7px;gap:4px;padding:3px;display:flex}.btn{appearance:none;color:var(--text-main);font-family:var(--font-body);cursor:pointer;white-space:nowrap;background:#ffffff0d;border:1px solid #ffffff24;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;transition:background .15s,border-color .15s,transform .12s}.btn:hover{background:#ffffff1f;border-color:#ffffff47}.btn:active{transform:scale(.97)}.btn.active{background:rgba(var(--accent-rgb), .24);border-color:var(--accent);color:#fff;box-shadow:0 0 12px rgba(var(--accent-rgb), .35)}.btn-primary{background:var(--accent);color:#041019;border-color:#0000;font-weight:700}.btn-primary:hover{filter:brightness(1.1);background:var(--accent)}.btn-danger{color:#fda4af;border-color:#f43f5e73}.btn-danger:hover{background:#f43f5e38}select.hud-select{color:var(--text-main);cursor:pointer;background:#080e1ce6;border:1px solid #ffffff29;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:600}#boss-bar-wrap{pointer-events:auto;width:min(560px,90vw);padding:8px 14px;display:none}#boss-bar-wrap.active{display:block}.boss-head{justify-content:space-between;align-items:baseline;margin-bottom:5px;font-size:12px;display:flex}.boss-name{font-family:var(--font-display);letter-spacing:.08em;color:#fda4af;font-weight:700}.boss-track{background:#ffffff14;border-radius:4px;gap:2px;height:9px;padding:1px;display:flex;overflow:hidden}.boss-fill{background:linear-gradient(90deg,#f43f5e,#fb923c);border-radius:2px;height:100%;transition:width .12s linear}#comms-box{pointer-events:auto;border-color:rgba(var(--accent-rgb), .35);align-items:flex-start;gap:12px;width:min(600px,92vw);padding:10px 14px;display:none}#comms-box.active{display:flex}#comms-avatar{background:rgba(var(--accent-rgb), .15);border:1px solid rgba(var(--accent-rgb), .45);width:40px;height:40px;font-family:var(--font-mono);color:var(--accent);border-radius:8px;flex-shrink:0;justify-content:center;align-items:center;font-size:13px;font-weight:700;display:flex}#comms-content{flex:1;min-width:0}#comms-speaker{letter-spacing:.08em;color:var(--accent);margin-bottom:2px;font-size:11px;font-weight:700}#comms-text{color:var(--text-main);font-size:13px;line-height:1.45}#hud-tl{flex-direction:column;gap:8px;width:274px;padding:12px 14px;display:flex;position:fixed;top:12px;left:12px}.stat-row{justify-content:space-between;align-items:baseline;font-size:12px;display:flex}.stat-label{color:var(--text-muted);font-size:11px}.stat-val{color:var(--text-main);font-weight:700}.bar-wrap{flex-direction:column;gap:3px;display:flex}.bar-head{color:var(--text-muted);justify-content:space-between;font-size:11px;display:flex}.bar-track{background:#ffffff14;border-radius:3px;height:6px;overflow:hidden}.bar-fill{border-radius:3px;height:100%;transition:width .12s}.elements-grid{border-top:1px solid #ffffff14;grid-template-columns:repeat(3,1fr);gap:4px;padding-top:6px;font-size:11px;display:grid}.el-cell{color:var(--text-muted);justify-content:space-between;display:flex}.el-cell span:last-child{color:var(--text-main);font-weight:600}#hud-bl{flex-direction:column;gap:8px;width:284px;padding:10px 12px;display:flex;position:fixed;bottom:12px;left:12px}#controls-list{flex-direction:column;gap:4px;font-size:11px;display:flex}.ctrl-item{justify-content:space-between;align-items:center;gap:8px;display:flex}kbd{font-family:var(--font-mono);color:var(--accent);white-space:nowrap;background:#ffffff14;border:1px solid #ffffff2e;border-radius:4px;padding:1px 6px;font-size:10px;display:inline-block}#fft-canvas{background:#00000059;border:1px solid #ffffff12;border-radius:6px;width:100%;height:44px;display:block}#hud-bc{flex-direction:column;align-items:center;gap:6px;max-width:calc(100vw - 620px);padding:8px 10px;display:flex;position:fixed;bottom:12px;left:50%;transform:translate(-50%)}.weapon-strip,.action-strip{flex-wrap:wrap;justify-content:center;gap:4px;display:flex}.wpn-btn{align-items:center;gap:5px;padding:5px 8px;font-size:11px;display:flex}#hud-br{flex-direction:column;gap:8px;width:280px;padding:10px 12px;display:flex;position:fixed;bottom:12px;right:12px}.radar-row{align-items:center;gap:10px;display:flex}#radar-canvas{background:radial-gradient(circle, rgba(var(--accent-rgb), .1), #040812e6);border:1px solid rgba(var(--accent-rgb), .35);border-radius:50%;flex-shrink:0;width:108px;height:108px}.axes-readout{flex-direction:column;flex:1;gap:2px;font-size:11px;display:flex}.axis-line{justify-content:space-between;display:flex}.menu-grid{grid-template-columns:repeat(3,1fr);gap:4px;display:grid}#ach-banner{background:var(--bg-panel-solid);border:1px solid var(--warn);z-index:60;border-radius:8px;flex-direction:column;gap:2px;padding:10px 14px;display:none;position:fixed;top:14px;right:14px;box-shadow:0 10px 30px #000000a6}#ach-banner.show{animation:.3s slideInR;display:flex}@keyframes slideInR{0%{opacity:0;transform:translate(20px)}to{opacity:1;transform:translate(0)}}#eyecare-toast{z-index:45;border-color:var(--ok);flex-direction:column;gap:8px;width:300px;padding:12px 14px;display:none;position:fixed;top:90px;right:14px}#eyecare-toast.show{display:flex}#photo-panel{z-index:50;flex-direction:column;gap:8px;width:280px;padding:14px;display:none;position:fixed;bottom:18px;right:18px}#photo-panel.active{display:flex}.slider-row{align-items:center;gap:8px;font-size:11px;display:flex}.slider-row label{width:92px;color:var(--text-muted)}.slider-row input{accent-color:var(--accent);flex:1}#title-screen{z-index:30;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);background:radial-gradient(circle at 50% 45%,#060c1a73 0%,#04070fe0 100%);justify-content:center;align-items:center;padding:20px;display:flex;position:fixed;inset:0}#title-screen.hidden{display:none}.title-card{border:1px solid var(--border-strong);background:#080d19e0;border-radius:14px;flex-direction:column;gap:18px;width:min(1060px,96vw);max-height:92vh;padding:26px 28px;display:flex;overflow-y:auto;box-shadow:0 24px 80px #000000bf}.boot-log{font-family:var(--font-mono);color:var(--accent);border:1px solid rgba(var(--accent-rgb), .25);background:#0006;border-radius:6px;padding:8px 12px;font-size:11px;line-height:1.45}.game-title{font-family:var(--font-display);letter-spacing:.08em;color:#fff;text-shadow:0 0 28px rgba(var(--accent-rgb), .45);font-size:clamp(24px,3.6vw,42px);font-weight:800;line-height:1.15}.game-sub{color:var(--text-muted);margin-top:4px;font-size:13px}.section-hdr{letter-spacing:.1em;color:var(--accent);margin-bottom:8px;font-size:12px;font-weight:700}.grid-4{grid-template-columns:repeat(4,1fr);gap:10px;display:grid}.grid-7{grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:8px;display:grid}.select-card{text-align:left;color:var(--text-main);cursor:pointer;background:#ffffff08;border:1px solid #ffffff1f;border-radius:8px;flex-direction:column;gap:4px;padding:12px;transition:border-color .15s,background .15s,transform .15s;display:flex}.select-card:hover{background:#ffffff12;transform:translateY(-1px)}.select-card.selected{border-color:var(--accent);background:rgba(var(--accent-rgb), .14);box-shadow:0 0 18px rgba(var(--accent-rgb), .22)}.card-title{font-size:13px;font-weight:700}.card-desc{color:var(--text-muted);font-size:11px;line-height:1.4}.launch-bar{border-top:1px solid #ffffff1a;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:8px;display:flex}.launch-btn{letter-spacing:.08em;border-radius:8px;padding:12px 26px;font-size:14px}#modal-backdrop{z-index:40;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:#03060ec2;justify-content:center;align-items:center;padding:20px;display:none;position:fixed;inset:0}#modal-backdrop.open{display:flex}.modal-box{background:var(--bg-panel-solid);border:1px solid var(--border-strong);border-radius:12px;flex-direction:column;width:min(940px,95vw);max-height:88vh;display:flex;overflow:hidden;box-shadow:0 24px 70px #000000bf}.modal-head{border-bottom:1px solid #ffffff1a;justify-content:space-between;align-items:center;padding:14px 18px;display:flex}.modal-title{font-family:var(--font-display);letter-spacing:.08em;color:var(--accent);font-size:16px;font-weight:700}.modal-body{flex-direction:column;gap:14px;padding:18px;display:flex;overflow-y:auto}.grid-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;display:grid}.grid-3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;display:grid}.panel-box{background:#ffffff08;border:1px solid #ffffff1a;border-radius:8px;flex-direction:column;gap:6px;padding:12px;display:flex}.credits-roll{text-align:center;background:#0006;border-radius:8px;max-height:240px;padding:16px;position:relative;overflow:hidden}.credits-inner{color:var(--text-muted);flex-direction:column;gap:10px;font-size:13px;animation:22s linear infinite scrollCredits;display:flex}@keyframes scrollCredits{0%{transform:translateY(180px)}to{transform:translateY(-100%)}}input.hud-input,textarea.hud-textarea{width:100%;color:var(--text-main);font-family:var(--font-mono);background:#00000073;border:1px solid #ffffff2e;border-radius:6px;padding:6px 8px;font-size:12px}@media (width<=1020px){.grid-4{grid-template-columns:repeat(2,1fr)}#hud-bc{max-width:calc(100vw - 24px);bottom:138px}#hud-bl,#hud-br{width:220px}}</style>
+  <script type="module" crossorigin src="/HexeractWorld.js/assets/index-qy1k7zIT.js"></script>
+</head>
+<body>
+  <canvas id="hx-canvas"></canvas>
+  <div id="fx-overlay"></div>
+  <div id="crosshair"><div id="crosshair-ring"></div></div>
+  <div id="floating-layer"></div>
+
+  <div id="hack-terminal">
+    <div id="hack-terminal-title">API OVERDRIVE :: REALITY HACK SEQUENCE</div>
+    <div id="hack-terminal-log"></div>
+  </div>
+
+  <!-- TITLE / BOOT SCREEN -->
+  <div id="title-screen">
+    <div class="title-card">
+      <div class="boot-log" id="boot-log">
+        HX-OS KERNEL :: INITIALIZING WEBGL2 HDR PIPELINE...<br>
+        LOADING 5,000+ NATIVE MULTI-DIMENSIONAL APIS (2D / 3D / 4D / 5D / 6D)... READY.<br>
+        NEURAL LINK STANDBY — SELECT ARCHETYPE &amp; MISSION PROTOCOL.
+      </div>
+      <div>
+        <h1 class="game-title">HEXERACT OMNIVERSE: GENESIS OF THE SIXTH SINGULARITY</h1>
+        <p class="game-sub">2D平面境界から6D超立方体特異点へ — 次元を超越するSFオープンワールドRPG・ローグライク・クリエイティブスイート</p>
+      </div>
+
+      <div>
+        <div class="section-hdr">01. 機体アーキタイプ選択 (SHIP ARCHETYPE)</div>
+        <div class="grid-4" id="archetype-grid"></div>
+      </div>
+
+      <div>
+        <div class="section-hdr">02. ゲームモード選択 (GAME MODE)</div>
+        <div class="grid-7" id="mode-grid"></div>
+      </div>
+
+      <div class="launch-bar">
+        <div class="tabular" id="title-save-summary" style="font-size:12px;color:var(--text-muted)"></div>
+        <button id="btn-start-game" class="btn btn-primary launch-btn">[ INITIATE NEURAL SYNCHRONIZATION ]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-GAME DIEGETIC HUD -->
+  <div id="hud">
+    <!-- Top Bar -->
+    <div id="hud-top">
+      <div id="top-controls" class="hud-panel">
+        <div class="dim-tabs" id="dim-tabs">
+          <button class="btn" data-dim="2">2D</button>
+          <button class="btn" data-dim="3">3D</button>
+          <button class="btn active" data-dim="4">4D</button>
+          <button class="btn" data-dim="5">5D</button>
+          <button class="btn" data-dim="6">6D</button>
+        </div>
+        <select id="hud-mode-select" class="hud-select" title="ゲームモード切替"></select>
+        <select id="hud-visual-select" class="hud-select" title="視覚プリセット">
+          <option value="vivid">VIVID HDR</option>
+          <option value="eyecare">EYE-CARE SOFT</option>
+          <option value="retro">RETRO VECTOR</option>
+          <option value="noir">NOIR MONOCHROME</option>
+        </select>
+        <button class="btn active" id="btn-bgm">BGM: ON</button>
+        <button class="btn active" id="btn-sfx">SFX: ON</button>
+        <button class="btn active" id="btn-voice">VOICE: ON</button>
+        <button class="btn" id="btn-title">TITLE</button>
+      </div>
+
+      <div id="boss-bar-wrap" class="hud-panel">
+        <div class="boss-head">
+          <span class="boss-name" id="boss-name">SINGULARITY WARDEN</span>
+          <span class="tabular" id="boss-hp-text" style="font-size:11px;color:var(--text-muted)">PHASE III · 1000 / 1000</span>
+        </div>
+        <div class="boss-track" id="boss-track" style="position:relative">
+          <div class="boss-fill" id="boss-fill" style="width:100%"></div>
+          <div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);pointer-events:none">
+            <span style="border-right:2px solid rgba(5,8,17,0.85)"></span>
+            <span style="border-right:2px solid rgba(5,8,17,0.85)"></span>
+            <span style="border-right:2px solid rgba(5,8,17,0.85)"></span>
+            <span style="border-right:2px solid rgba(5,8,17,0.85)"></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="comms-box" class="hud-panel">
+        <div id="comms-avatar">A6</div>
+        <div id="comms-content">
+          <div id="comms-speaker">ARIA-6 // NEURAL OPERATOR</div>
+          <div id="comms-text"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top-Left Vitals -->
+    <div id="hud-tl" class="hud-panel">
+      <div class="stat-row">
+        <span class="stat-label" id="hud-ship-name">VANGUARD-01</span>
+        <span class="tabular stat-val" id="hud-stage">CH.1 / WAVE 1</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">SCORE / COMBO</span>
+        <span class="tabular stat-val" id="hud-score">0 (x1.0)</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">KARMA ALIGNMENT</span>
+        <span class="tabular stat-val" id="hud-karma">NEUTRAL (0)</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">QUANTA</span>
+        <span class="tabular stat-val" style="color:var(--warn)" id="hud-quanta">0</span>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar-head"><span>SHIELD INTEGRITY</span><span class="tabular" id="hud-hp-txt">100/100</span></div>
+        <div class="bar-track"><div class="bar-fill" id="hud-hp-bar" style="width:100%;background:var(--ok)"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-head"><span>PHASE DASH [C]</span><span class="tabular" id="hud-dash-txt">READY</span></div>
+        <div class="bar-track"><div class="bar-fill" id="hud-dash-bar" style="width:100%;background:var(--accent)"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-head"><span>CHRONO FOCUS [V] / REWIND [Z]</span><span class="tabular" id="hud-chrono-txt">100%</span></div>
+        <div class="bar-track"><div class="bar-fill" id="hud-chrono-bar" style="width:100%;background:#38bdf8"></div></div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-head"><span>API OVERDRIVE [X]</span><span class="tabular" id="hud-od-txt">0%</span></div>
+        <div class="bar-track"><div class="bar-fill" id="hud-od-bar" style="width:0%;background:var(--accent-2)"></div></div>
+      </div>
+
+      <div class="elements-grid tabular" id="hud-elements"></div>
+    </div>
+
+    <!-- Bottom-Left Controls & FFT -->
+    <div id="hud-bl" class="hud-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:11px;font-weight:700;color:var(--accent)" id="ctrl-dim-label">4D CONTROLS</span>
+        <span class="tabular" style="font-size:10px;color:var(--text-muted)">CLICK/SPACE: FIRE</span>
+      </div>
+      <div id="controls-list"></div>
+      <canvas id="fft-canvas" width="256" height="44"></canvas>
+    </div>
+
+    <!-- Bottom-Center Weapons & Actions -->
+    <div id="hud-bc" class="hud-panel">
+      <div class="weapon-strip" id="weapon-strip"></div>
+      <div class="action-strip">
+        <button class="btn" id="btn-act-dash"><kbd>C</kbd> DASH</button>
+        <button class="btn" id="btn-act-chrono"><kbd>V</kbd> CHRONO</button>
+        <button class="btn" id="btn-act-rewind"><kbd>Z</kbd> REWIND</button>
+        <button class="btn" id="btn-act-overdrive"><kbd>X</kbd> OVERDRIVE</button>
+        <button class="btn" id="btn-act-drone"><kbd>N</kbd> DRONE: ATTACK</button>
+      </div>
+    </div>
+
+    <!-- Bottom-Right Radar, Telemetry & Menus -->
+    <div id="hud-br" class="hud-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px">
+        <span style="font-weight:700;color:var(--accent)">6D SONAR &amp; TELEMETRY</span>
+        <span class="tabular" id="hud-fps" style="color:var(--ok)">60 FPS</span>
+      </div>
+      <div class="radar-row">
+        <canvas id="radar-canvas" width="108" height="108"></canvas>
+        <div class="axes-readout tabular" id="axes-readout"></div>
+      </div>
+      <div class="menu-grid">
+        <button class="btn" id="btn-open-atlas"><kbd>M</kbd> ATLAS</button>
+        <button class="btn" id="btn-open-armory"><kbd>U</kbd> ARMORY</button>
+        <button class="btn" id="btn-open-codex"><kbd>K</kbd> CODEX</button>
+        <button class="btn" id="btn-open-builder"><kbd>B</kbd> BUILDER</button>
+        <button class="btn" id="btn-photo-mode"><kbd>P</kbd> PHOTO</button>
+        <button class="btn" id="btn-inspector">5,000+ API</button>
+      </div>
+    </div>
+
+    <!-- Photo Mode Panel -->
+    <div id="photo-panel" class="hud-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:12px;color:var(--accent)">PHOTO MODE STUDIO</strong>
+        <button class="btn" id="btn-photo-exit">EXIT [P]</button>
+      </div>
+      <div class="slider-row"><label>Bloom Thresh</label><input id="ph-thresh" type="range" min="0.1" max="1.2" step="0.02" value="0.72"></div>
+      <div class="slider-row"><label>Bloom Int</label><input id="ph-bloom" type="range" min="0" max="1.6" step="0.02" value="0.55"></div>
+      <div class="slider-row"><label>Exposure</label><input id="ph-exp" type="range" min="0.4" max="2.2" step="0.02" value="1.15"></div>
+      <div class="slider-row"><label>Chromatic</label><input id="ph-ca" type="range" min="0" max="0.04" step="0.001" value="0.008"></div>
+      <div class="slider-row"><label>Vignette</label><input id="ph-vig" type="range" min="0" max="1.0" step="0.02" value="0.42"></div>
+      <button class="btn btn-primary" id="btn-photo-snap">CAPTURE PNG</button>
+    </div>
+  </div>
+
+  <!-- Eye-Care Guardian Toast -->
+  <div id="eyecare-toast" class="hud-panel">
+    <div style="font-size:12px;font-weight:700;color:var(--ok)">EYE-CARE GUARDIAN // ARIA-6</div>
+    <div style="font-size:12px;line-height:1.45" id="eyecare-msg">高次元空間での連続戦闘が長時間続いています。2D/3DモードやZEN SANCTUARYで視神経を休めませんか？</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn btn-primary" id="btn-ec-zen">ZEN SANCTUARYへ</button>
+      <button class="btn" id="btn-ec-soft">SOFTプリセット</button>
+      <button class="btn" id="btn-ec-dismiss">続行</button>
+    </div>
+  </div>
+
+  <!-- Achievement Banner -->
+  <div id="ach-banner">
+    <span style="font-size:10px;font-weight:700;letter-spacing:0.1em;color:var(--warn)">ACHIEVEMENT UNLOCKED</span>
+    <strong id="ach-banner-title" style="font-size:13px"></strong>
+    <span id="ach-banner-desc" style="font-size:11px;color:var(--text-muted)"></span>
+  </div>
+
+  <!-- Unified Modal Shell -->
+  <div id="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title" id="modal-title">MODAL</div>
+        <button class="btn" id="modal-close">CLOSE [ESC]</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+</body>
+</html>
